@@ -16,7 +16,7 @@ const nextConfig = {
 export default createMDX({
   options: {
     // Use package names so Turbopack can serialize loader options.
-    remarkPlugins: ['remark-frontmatter', 'remark-mdx-frontmatter'],
+    remarkPlugins: ['remark-frontmatter', 'remark-mdx-frontmatter', 'remark-gfm', 'remark-cjk-friendly'],
     rehypePlugins: [
       'rehype-slug',
       ['@shikijs/rehype', {
