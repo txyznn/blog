@@ -1,0 +1,95 @@
+---
+title: 豆包生图Skill使用指南
+date: 2026-12-10 15:56:37
+description: 本文介绍在Amazon运营过程中如何使用豆包+skill制作A+图片
+series: Amazon
+category: [Amazon]
+tags: [Amazon]
+cover: /images/posts/doubao-image-gen-skill-guide/amazon-doubao-work-logo.png
+readTime: 阅读 10 分钟
+---
+
+# 豆包生图Skill使用指南
+
+## 什么是Skill？
+
+Skill，英文直译“技巧”，在AI的语义下，它其实也可以理解为技巧，独属于AI的一个技巧或者技能，它的本质是一段prompts（提示词），只不过在现在的所有Agent工具中都加了一个「渐进式披露」的功能，即需要使用到时才喂给大模型
+
+> 这其实是你的Agent工具，也叫Harness工具在做决策，什么是Harness？即驾驭工程，它是专门用来限制大模型使用的一套软件系统，参考DeepSeek的Agent工具，就叫DeepSeek Harness
+
+## 一、使用「豆包工作」
+
+下载链接：[https://www.doubao.com/work](https://www.doubao.com/work)
+
+## 二、新建你的工作目录
+
+推荐自己新建一个工作目录来使用豆包工作，例如`D:\amazon`，当然它也有自己默认的工作目录，如下表所示：
+
+你的 skill 分散在三个位置，作用不一样：
+
+| 位置 | 路径 | 放的是什么 |
+|---|---|---|
+| **全局 · 用户自建** | `C:\Users\[用户名]\AppData\Local\Doubao\User Data\Default\.doubao\agent_mode\workspace\.user_skills\` | 你自己创建或安装的 skill：`doubao-amazon-a-plus-ecommerce-image` |
+| **全局 · 内置** | `C:\Users\[用户名]\AppData\Local\Doubao\User Data\Default\.doubao\agent_mode\workspace\.skills\` | 豆包自带的 skill，如 `html`、`ppt`、`sheet`、`word`、`pdf`、`doubao-creative-design` 等 |
+| **项目级** | `D:\amazon\.doubao\skills\` | 只在 amazon 项目里生效：`doubao-amazon-a-plus-ecommerce-image` |
+
+### 为什么推荐使用项目级目录
+
+这样做的好处时可以控制skill的使用范围，这对于多项目的来说非常友好，同时可以很方便的更新自己的skill，以及增加AGENT.md来约束AI的行为，比如输出规则、输出格式等，可以不用频繁写提示词
+
+## 三、解压并迁移Skill
+
+将skill迁移到你的工作目录下，例如`D:\develop\amazon\.doubao\skills\`，直接剪切或复制即可
+
+![new-skill-workspace](/public/images/posts/doubao-image-gen-skill-guide/doubao-work-new-dir.png)
+
+## 四、在豆包工作中引入skill
+
+1. 在豆包工作中新建一个项目，例如叫`amazon`
+   ![doubao-work-new-item](/public/images/posts/doubao-image-gen-skill-guide/new-skill-workspace.png)
+2. 上传skill到「豆包工作」
+   ![upload-skill](/public/images/posts/doubao-image-gen-skill-guide/upload-skill.png)
+3. 在`amazon`项目中新建会话，选择`本地电脑`和刚刚在D盘新建的工作目录`amazon`，思考模型建议选择`GLM 5.4`，思考等级`高`
+   ![choose-workspace](/public/images/posts/doubao-image-gen-skill-guide/choose-workspace.png)
+4. 选择刚刚上传的Skill技能，这会指定调用这个Skill
+   ![choose-skill](/public/images/posts/doubao-image-gen-skill-guide/choose-skill.png)
+5. 设置图片落盘位置，例如`D:\develop\amazon\listing\Booko\5.食品密封夹12个`，这样豆包将直接把图片生成到你指定的文件夹内，并在这个目录下生成`prompts.md`文件，也就是它提供给图像模型的提示词
+6. 你可以将你的产品信息同步放在这个目录下，例如`product_info.md`，这会让豆包自动读取你的产品信息，然后根据你提供的主图信息来生成图片
+    ```text
+    # 产品信息
+
+    ## 产品名称
+
+    食品密封夹12个装
+
+    ## 产品规格
+
+    三种颜色，浅粉色、浅绿色、浅蓝色，如主图所示，两种尺寸，大号和小号
+
+    每种颜色分别4个，大号2个和小号2个
+
+    ## 产品尺寸
+
+    大号：15.5cm长、1.5cm宽
+    小号：12cm长、1.5cm宽
+
+    ## 材质
+
+    塑料
+
+    ## 产品用途
+
+    12个食品封口夹，塑料封口夹和袋夹，厨房食品封口夹，适用于三明治、零食、咖啡包装袋
+    ```
+7. 将主图信息和产品尺寸图信息喂给豆包，并要求它生成其他8张图片
+   ![prompts](/public/images/posts/doubao-image-gen-skill-guide/prompts.png)
+
+## 五、生图效果
+
+![image-gen-results](/public/images/posts/doubao-image-gen-skill-guide/image-gen-results.png)
+
+## 六、后处理
+
+如果生图的效果还不好，比如尺寸、细节展示有问题，可以新建一个会话，使用Seedream 5.5来调整
+
+![select-model](/public/images/posts/doubao-image-gen-skill-guide/select-model.png)
